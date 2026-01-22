@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Media pembelajaran interaktif untuk mempelajari Fiqih Haji dan Umroh">
+  <meta name="keywords" content="haji, umroh, fiqih, pembelajaran, islam">
+  <meta name="author" content="Dewi Julia Rosa">
+  <title>Media Pembelajaran Fiqih Haji & Umroh</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body { 
+      font-family: 'Segoe UI', Arial, sans-serif; 
+      background: #f4f6f8; 
+      line-height: 1.6;
+    }
+    
+    header { 
+      background: linear-gradient(135deg, #1e7f5c, #2fa37a); 
+      color: white; 
+      padding: 30px 20px; 
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    header h1 {
+      margin-bottom: 10px;
+      font-size: 2em;
+    }
+    
+    header p {
+      opacity: 0.95;
+    }
+    
+    nav { 
+      background: #155f46; 
+      padding: 12px; 
+      text-align: center; 
+      position: sticky; 
+      top: 0; 
+      z-index: 10;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+    nav a { 
+      color: white; 
+      margin: 0 12px; 
+      text-decoration: none; 
+      font-weight: bold;
+      padding: 8px 16px;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+    
+    nav a:hover,
+    nav a.active {
+      background: rgba(255,255,255,0.2);
+    }
+    
+    .page {
+      display: none;
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      min-height: calc(100vh - 250px);
+    }
+    
+    .page.active {
+      display: block;
+      animation: fadeIn 0.4s ease-in;
+    }
+    
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .card { 
+      background: white; 
+      padding: 22px; 
+      border-radius: 14px; 
+      margin-bottom: 22px; 
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+    
+    h2 { 
+      color: #155f46;
+      margin-bottom: 15px;
+      font-size: 1.8em;
+    }
+    
+    h3 { 
+      margin-top: 18px;
+      color: #1e7f5c;
+    }
+    
+    .btn { 
+      padding: 12px 24px; 
+      background: #1e7f5c; 
+      color: white; 
+      border: none; 
+      border-radius: 25px; 
+      cursor: pointer; 
+      font-weight: bold;
+      transition: all 0.3s;
+      font-size: 15px;
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin-bottom: 12px;
+    }
+    
+    .btn:hover { 
+      background: #155f46;
+      transform: translateX(5px);
+    }
+    
+    .btn:active {
+      transform: translateX(3px);
+    }
+    
+    .btn-center {
+      text-align: center;
+      width: auto;
+      display: inline-block;
+      padding: 15px 40px;
+      font-size: 18px;
+    }
+    
+    .hidden { 
+      display: none;
+    }
+    
+    .content-toggle {
+      margin-top: 15px;
+      margin-bottom: 15px;
+      padding: 20px;
+      background: #f8f9fa;
+      border-left: 4px solid #1e7f5c;
+      border-radius: 8px;
+      animation: slideDown 0.3s ease-out;
+    }
+    
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .content-toggle ul {
+      margin-left: 20px;
+      margin-top: 10px;
+    }
+    
+    .content-toggle li {
+      margin-bottom: 8px;
+    }
+    
+    .content-toggle p {
+      margin-bottom: 10px;
+    }
+    
+    /* Home Page Styles */
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+    }
+    
+    .hero img {
+      width: 100%;
+      max-width: 600px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      margin-bottom: 30px;
+    }
+    
+    .hero h2 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+      color: #155f46;
+    }
+    
+    .hero p {
+      font-size: 1.2em;
+      color: #666;
+      margin-bottom: 30px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    /* Quiz Styles */
+    .quiz-container {
+      background: white;
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .question { 
+      margin-bottom: 25px;
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 8px;
+    }
+    
+    .question p {
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: #155f46;
+      font-size: 1.1em;
+    }
+    
+    .question label {
+      display: block;
+      padding: 12px;
+      margin: 8px 0;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: background 0.2s;
+      border: 2px solid transparent;
+    }
+    
+    .question label:hover {
+      background: #e9ecef;
+      border-color: #1e7f5c;
+    }
+    
+    .question input[type="radio"] {
+      margin-right: 10px;
+      cursor: pointer;
+    }
+    
+    #result {
+      margin-top: 20px;
+      padding: 20px;
+      background: #d4edda;
+      border: 2px solid #c3e6cb;
+      border-radius: 10px;
+      color: #155724;
+      font-weight: bold;
+      text-align: center;
+      font-size: 1.2em;
+    }
+    
+    #result.hidden {
+      display: none;
+    }
+    
+    .quiz-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .quiz-buttons .btn {
+      width: auto;
+      flex: 1;
+    }
+    
+    /* Media Styles */
+    .media-video {
+      border-radius: 14px;
+      border: none;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .media-img {
+      width: 100%;
+      border-radius: 14px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    /* Portfolio Styles */
+    .profile-info {
+      display: grid;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .profile-info p {
+      padding: 15px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      border-left: 4px solid #1e7f5c;
+      font-size: 1.1em;
+    }
+    
+    /* Scroll to Top Button */
+    .scroll-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #1e7f5c;
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      font-size: 20px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: all 0.3s;
+      z-index: 1000;
+    }
+    
+    .scroll-top:hover {
+      background: #155f46;
+      transform: translateY(-3px);
+    }
+    
+    .scroll-top.show {
+      display: flex;
+    }
+    
+    footer { 
+      background: #155f46; 
+      color: white; 
+      text-align: center; 
+      padding: 25px;
+      margin-top: 40px;
+    }
+    
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 1.5em;
+      }
+      
+      nav a {
+        display: inline-block;
+        margin: 5px;
+        font-size: 14px;
+        padding: 6px 12px;
+      }
+      
+      .hero h2 {
+        font-size: 1.8em;
+      }
+      
+      .hero p {
+        font-size: 1em;
+      }
+      
+      .quiz-buttons {
+        flex-direction: column;
+      }
+      
+      .scroll-top {
+        bottom: 20px;
+        right: 20px;
+        width: 45px;
+        height: 45px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Media Pembelajaran Fiqih Haji & Umroh</h1>
+    <p>Interaktif &bull; Edukatif &bull; Pendidikan Agama Islam</p>
+  </header>
+
+  <nav>
+    <a href="#" onclick="showPage('home')" id="nav-home" class="active">Home</a>
+    <a href="#" onclick="showPage('materi')" id="nav-materi">Materi</a>
+    <a href="#" onclick="showPage('evaluasi')" id="nav-evaluasi">Evaluasi</a>
+    <a href="#" onclick="showPage('media')" id="nav-media">Media</a>
+    <a href="#" onclick="showPage('portofolio')" id="nav-portofolio">Portofolio</a>
+  </nav>
+
+  <!-- HOME PAGE -->
+  <div id="page-home" class="page active">
+    <div class="card hero">
+      <img src="k1.jpeg" alt="Masjidil Haram">
+      <h2>Selamat Datang</h2>
+      <p>Pelajari rukun Islam kelima dengan mudah dan menyenangkan. Media pembelajaran interaktif ini akan membantu Anda memahami fiqih haji dan umroh secara komprehensif.</p>
+      <button class="btn btn-center" onclick="showPage('materi')">Mulai Belajar</button>
+    </div>
+  </div>
+
+  <!-- MATERI PAGE -->
+  <div id="page-materi" class="page">
+    <div class="card">
+      <h2>Materi Lengkap Fiqih Haji & Umroh</h2>
+      <p style="margin-bottom: 20px;">Silakan klik setiap tombol untuk membuka penjelasan materi.</p>
+
+      <button class="btn" onclick="toggle('m1')">① Pengertian Haji & Umroh</button>
+      <div id="m1" class="content-toggle hidden">
+        <p><b>Haji</b> adalah berkunjung ke Baitullah (Ka'bah) untuk melaksanakan ibadah tertentu pada waktu tertentu dengan syarat tertentu.</p>
+        <p><b>Umroh</b> adalah berkunjung ke Baitullah untuk melaksanakan ibadah dengan syarat tertentu dan dapat dilakukan kapan saja.</p>
+      </div>
+
+      <button class="btn" onclick="toggle('m2')">② Syarat & Rukun Haji dan Umroh</button>
+      <div id="m2" class="content-toggle hidden">
+        <p><b>Syarat wajib haji:</b> Islam, baligh, berakal, merdeka, mampu.</p>
+        <p><b>Rukun haji:</b> Ihram, wukuf di Arafah, tawaf ifadah, sa'i, tahallul, tertib.</p>
+        <p><b>Rukun umroh:</b> Ihram, tawaf, sa'i, tahallul, tertib.</p>
+      </div>
+
+      <button class="btn" onclick="toggle('m3')">③ Larangan dalam Ihram</button>
+      <div id="m3" class="content-toggle hidden">
+        <p>Larangan ihram antara lain: memakai wangi-wangian, memotong rambut, memotong kuku, berburu, menikah, serta menutup kepala (laki-laki) dan menutup wajah (perempuan).</p>
+      </div>
+
+      <button class="btn" onclick="toggle('m4')">④ Niat Haji & Umroh</button>
+      <div id="m4" class="content-toggle hidden">
+        <p><b>Niat Haji:</b> Labbaika hajjan.</p>
+        <p><b>Niat Umroh:</b> Labbaika 'umratan.</p>
+      </div>
+
+      <button class="btn" onclick="toggle('m5')">⑤ Macam-macam Haji</button>
+      <div id="m5" class="content-toggle hidden">
+        <ul>
+          <li><b>Haji Ifrad:</b> Mendahulukan haji saja.</li>
+          <li><b>Haji Tamattu':</b> Umroh terlebih dahulu lalu haji.</li>
+          <li><b>Haji Qiran:</b> Haji dan umroh bersamaan.</li>
+        </ul>
+      </div>
+
+      <button class="btn" onclick="toggle('m6')">⑥ Miqat & Jenisnya</button>
+      <div id="m6" class="content-toggle hidden">
+        <p><b>Miqat zamani</b> adalah batas waktu ihram.</p>
+        <p><b>Miqat makani</b> adalah batas tempat ihram.</p>
+      </div>
+
+      <button class="btn" onclick="toggle('m7')">⑦ Pakaian Ihram</button>
+      <div id="m7" class="content-toggle hidden">
+        <p><b>Laki-laki:</b> Dua kain tidak berjahit.</p>
+        <p><b>Perempuan:</b> Pakaian menutup aurat dan tidak bercadar.</p>
+      </div>
+
+      <button class="btn" onclick="toggle('m8')">⑧ Tawaf & Jenisnya</button>
+      <div id="m8" class="content-toggle hidden">
+        <ul>
+          <li><b>Tawaf Qudum:</b> Tawaf pertama saat tiba di Mekah</li>
+          <li><b>Tawaf Ifadah:</b> Tawaf wajib pada 10 Dzulhijjah</li>
+          <li><b>Tawaf Wada':</b> Tawaf perpisahan sebelum pulang</li>
+          <li><b>Tawaf Sunnah:</b> Tawaf tambahan yang dianjurkan</li>
+        </ul>
+      </div>
+
+      <button class="btn" onclick="toggle('m9')">⑨ Mabit & Jumrah</button>
+      <div id="m9" class="content-toggle hidden">
+        <p><b>Mabit</b> di Muzdalifah dan Mina adalah wajib haji yang harus dilakukan jamaah.</p>
+        <p><b>Jumrah</b> terdiri dari tiga pilar yang dilempari kerikil: Jumrah Ula, Jumrah Wustha, dan Jumrah Aqabah.</p>
+      </div>
+
+      <button class="btn" onclick="toggle('m10')">⑩ Tahallul & Dam</button>
+      <div id="m10" class="content-toggle hidden">
+        <p><b>Tahallul</b> adalah mencukur atau memotong rambut sebagai tanda selesainya sebagian ritual haji.</p>
+        <p><b>Dam</b> adalah denda berupa menyembelih hewan kurban karena meninggalkan kewajiban atau melanggar larangan haji.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- EVALUASI PAGE -->
+  <div id="page-evaluasi" class="page">
+    <div class="card quiz-container">
+      <h2>Evaluasi Pembelajaran</h2>
+      <p style="margin-bottom: 25px;">Uji pemahaman Anda tentang materi Fiqih Haji & Umroh:</p>
+      
+      <form id="quiz"></form>
+      
+      <div class="quiz-buttons">
+        <button class="btn" onclick="submitQuiz()">✅ Kirim Jawaban</button>
+        <button class="btn" onclick="resetQuiz()">🔄 Ulangi</button>
+      </div>
+      
+      <p id="result" class="hidden"></p>
+    </div>
+  </div>
+
+  <!-- MEDIA PAGE -->
+  <div id="page-media" class="page">
+    <div class="card">
+      <h2>Media Visual</h2>
+      <p style="margin-bottom: 20px;">Video pembelajaran dan galeri visual tentang ibadah haji dan umroh:</p>
+      
+      <h3 style="margin-bottom: 15px;">Video Pembelajaran</h3>
+      <video class="media-video" width="100%" height="400" controls>
+        <source src="vid.mp4" type="video/mp4">
+        Browser Anda tidak mendukung tag video.
+      </video>
+      
+      <h3 style="margin-bottom: 15px; margin-top: 30px;">Galeri Foto</h3>
+      <img class="media-img" src="tw.jpeg" alt="Ka'bah">
+    </div>
+  </div>
+
+  <!-- PORTOFOLIO PAGE -->
+  <div id="page-portofolio" class="page">
+    <div class="card">
+      <h2>Portofolio Pengembang</h2>
+      <p style="margin-bottom: 20px;">Informasi tentang pengembang media pembelajaran ini:</p>
+      
+      <div class="profile-info">
+        <p><b>Nama:</b> Dewi Julia Rosa</p>
+        <p><b>Bidang:</b> Pendidikan Agama Islam</p>
+        <p><b>Institusi:</b> Universitas/Sekolah Tinggi</p>
+        <p><b>Karya:</b> Media Pembelajaran Interaktif Fiqih Haji & Umroh</p>
+        <p><b>Tahun:</b> 2025</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-top" id="scrollTopBtn" onclick="scrollToTop()">↑</button>
+
+  <footer>
+    <p>&copy; 2025 Dewi Julia Rosa | Media Pembelajaran PAI</p>
+  </footer>
+
+  <script>
+    // Navigation System
+    function showPage(pageName) {
+      // Hide all pages
+      const pages = document.querySelectorAll('.page');
+      pages.forEach(page => page.classList.remove('active'));
+      
+      // Remove active class from all nav links
+      const navLinks = document.querySelectorAll('nav a');
+      navLinks.forEach(link => link.classList.remove('active'));
+      
+      // Show selected page
+      document.getElementById('page-' + pageName).classList.add('active');
+      
+      // Add active class to selected nav link
+      document.getElementById('nav-' + pageName).classList.add('active');
+      
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    
+    // Toggle content function
+    function toggle(id) {
+      const element = document.getElementById(id);
+      element.classList.toggle('hidden');
+    }
+
+    // Quiz Questions
+    const questions = [
+      {q: "Haji menurut istilah adalah...", a: ["Ibadah ke Madinah", "Ibadah ke Baitullah pada waktu tertentu", "Berdoa di masjid"], c: 1},
+      {q: "Rukun haji yang paling utama adalah...", a: ["Tawaf", "Sa'i", "Wukuf di Arafah"], c: 2},
+      {q: "Miqat makani adalah...", a: ["Batas waktu", "Batas tempat ihram", "Tempat wukuf"], c: 1},
+      {q: "Haji tamattu' adalah...", a: ["Haji saja", "Umroh lalu haji", "Haji dan umroh bersamaan"], c: 1},
+      {q: "Tahallul berarti...", a: ["Berniat", "Mencukur rambut", "Melempar jumrah"], c: 1},
+      {q: "Pakaian ihram laki-laki terdiri dari...", a: ["Baju gamis", "Dua kain tidak berjahit", "Pakaian bebas"], c: 1},
+      {q: "Yang termasuk larangan ihram adalah...", a: ["Makan dan minum", "Memotong kuku", "Berjalan kaki"], c: 1},
+      {q: "Jumrah Aqabah dilempari pada tanggal...", a: ["8 Dzulhijjah", "9 Dzulhijjah", "10 Dzulhijjah"], c: 2},
+      {q: "Berikut ini adalah tempat untuk mabit, kecuali...", a: ["Arafah", "Mina", "Muzdalifah"], c: 0},
+      {q: "Penyebab dam dalam haji adalah...", a: ["Meninggalkan wajib haji", "Melanggar larangan ihram", "Semua jawaban benar"], c: 2}
+    ];
+
+    // Generate Quiz
+    const quiz = document.getElementById('quiz');
+    questions.forEach((item, i) => {
+      const questionHTML = `
+        <div class='question'>
+          <p>${i + 1}. ${item.q}</p>
+          ${item.a.map((option, j) => `
+            <label>
+              <input type='radio' name='q${i}' value='${j}'> ${option}
+            </label>
+          `).join('')}
+        </div>
+      `;
+      quiz.innerHTML += questionHTML;
+    });
+
+    // Submit Quiz
+    function submitQuiz() {
+      let score = 0;
+      let answered = 0;
+      
+      questions.forEach((item, i) => {
+        const selected = document.querySelector(`input[name=q${i}]:checked`);
+        if (selected) {
+          answered++;
+          if (parseInt(selected.value) === item.c) {
+            score++;
+          }
+        }
+      });
+      
+      if (answered < questions.length) {
+        alert('Mohon jawab semua pertanyaan terlebih dahulu!');
+        return;
+      }
+      
+      const result = document.getElementById('result');
+      result.classList.remove('hidden');
+      const percentage = Math.round(score/questions.length*100);
+      result.innerText = `Nilai Anda: ${score}/${questions.length} (${percentage}%)`;
+      
+      if (score === questions.length) {
+        result.innerText += ' - Sempurna! 🎉🏆';
+        result.style.background = '#d4edda';
+        result.style.color = '#155724';
+      } else if (score >= questions.length * 0.7) {
+        result.innerText += ' - Bagus Sekali! 👍⭐';
+        result.style.background = '#d1ecf1';
+        result.style.color = '#0c5460';
+      } else if (score >= questions.length * 0.5) {
+        result.innerText += ' - Cukup Baik! 😊';
+        result.style.background = '#fff3cd';
+        result.style.color = '#856404';
+      } else {
+        result.innerText += ' - Belajar lagi ya! 📚💪';
+        result.style.background = '#f8d7da';
+        result.style.color = '#721c24';
+      }
+      
+      // Save result to localStorage
+      saveQuizResult(score, percentage);
+      
+      // Scroll to result
+      result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    
+    // Reset Quiz
+    function resetQuiz() {
+      if (confirm('Apakah Anda yakin ingin mengulang quiz?')) {
+        document.getElementById('quiz').reset();
+        const result = document.getElementById('result');
+        result.classList.add('hidden');
+        result.innerText = '';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+    
+    // Save Quiz Result to LocalStorage
+    function saveQuizResult(score, percentage) {
+      const results = JSON.parse(localStorage.getItem('quizResults') || '[]');
+      const newResult = {
+        date: new Date().toLocaleString('id-ID'),
+        score: score,
+        total: questions.length,
+        percentage: percentage
+      };
+      results.push(newResult);
+      localStorage.setItem('quizResults', JSON.stringify(results));
+    }
+    
+    // Scroll to Top Function
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    
+    // Show/Hide Scroll to Top Button
+    window.addEventListener('scroll', function() {
+      const scrollTopBtn = document.getElementById('scrollTopBtn');
+      if (window.pageYOffset > 300) {
+        scrollTopBtn.classList.add('show');
+      } else {
+        scrollTopBtn.classList.remove('show');
+      }
+    });
+    
+    // Load Quiz Results on Page Load (Optional)
+    window.addEventListener('load', function() {
+      const savedResults = JSON.parse(localStorage.getItem('quizResults') || '[]');
+      if (savedResults.length > 0) {
+        console.log('Riwayat Quiz:', savedResults);
+      }
+    });
+  </script>
+</body>
+</html>
